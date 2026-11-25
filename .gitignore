@@ -37,3 +37,6 @@ memory/
 MEMORY.md
 CLAUDE.local.md
 *.jsonl
+
+# --- internal notes ---
+NOTES.md

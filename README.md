@@ -65,10 +65,12 @@ These are permission rules inside Claude Code. They do not sandbox the process a
 The wrapper:
 
 - Pins config on the command line so it outranks the user's `~/.codex/config.toml` if it exists: web search off, code mode off, CHPC docs MCP server on.
-- Runs Codex under `bwrap` with `curl`, `wget`, `rsync`, `scp`, `sftp`, `nc`, `ncat`, `telnet`, `rm`, `rmdir`, and `unlink` replaced by `/dev/null`, so the agent's shell cannot run them.
+- Runs standard Codex 0.164.0 under `bwrap` with `curl`, `wget`, `rsync`, `scp`, `sftp`, `nc`, `ncat`, `telnet`, `rm`, `rmdir`, `unlink`, `ssh`, `ftp`, `lftp`, `socat`, `sudo`, `su`, `doas`, `shred`, `truncate`, `chmod`, `chown`, `chgrp`, `setfacl`, and `crontab` replaced by `/dev/null`, so the agent's shell cannot run them through the resolved executable paths.
 - Links the CHPC `AGENTS.md` and skills into `~/.codex`.
 
-`codex_CHPC_local_model` uses the same approach but points Codex at the CHPC-hosted model (`model_providers.chpc-vllm` in the wrapper).
+`codex_CHPC_local_model` points Codex at the CHPC-hosted model (`model_providers.chpc-vllm` in the wrapper). It applies the same command masks on every launch; `CHPC_CODEX_MASK_NETWORK` no longer disables them.
+
+The Ubuntu/Redtail wrappers (`0.153.4_u24` and `0.164.0_u24`) enforce the same command list through `etc/nono.json`; deploy each profile with its wrapper. Git and find have no added command restrictions, and no guard or mount-target helper files are required. These are command-policy rules, not a general prohibition on equivalent operations through other programs.
 
 ### OpenCode
 
