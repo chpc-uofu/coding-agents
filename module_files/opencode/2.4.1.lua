@@ -16,13 +16,17 @@ end
 
 -- print out a message to the terminal
 if mode() == "load" then
-  LmodMessage("====================================================================")
+  LmodMessage("===================================================================================")
   LmodMessage("OpenCode CLI - AI coding assistant")
   LmodMessage("Version 2.4.1")
   LmodMessage("Configured to use CHPC Qwen3 Coder as default model.")
   LmodMessage("Use /connect and /models to select alternatives like Claude or Codex")
   LmodMessage("This module CANNOT be used in the Protected Environment due to data security risks.")
-  LmodMessage("====================================================================")
+  LmodMessage("Run OpenCode on only ONE node at a time (multiple sessions on one node are fine).")
+  LmodMessage("Using several nodes at once can corrupt its database. If you get a database or")
+  LmodMessage("500 error, quit ALL OpenCode sessions, then delete the database:")
+  LmodMessage("  rm ~/.local/share/opencode/opencode.db*    (this erases your session history)")
+  LmodMessage("===================================================================================")
 end
 
 
@@ -41,7 +45,7 @@ setenv("OPENCODE_CONFIG_DIR", pathJoin(os.getenv("HOME"), ".config", "opencode")
 
 -- -- Disable OpenTUI's OSC 66 explicit-width probes so older terminals fall back to normal width handling instead of printing artifacts.
 setenv("OPENTUI_FORCE_EXPLICIT_WIDTH", "false")
-set_alias("opencode", "/uufs/chpc.utah.edu/sys/installdir/r8/opencode/opencode_sndbx.sh")
+set_alias("opencode", "/uufs/chpc.utah.edu/sys/installdir/r8/opencode/opencode_sndbx.sh --standalone")
 
 whatis("Name         : OpenCode")
 whatis("Version      : 2.4.1")
