@@ -2,7 +2,7 @@
   "extends": "linux-host-compat",
   "meta": {
     "name": "chpc-codex",
-    "description": "CHPC Codex sandbox: blocks network transfer tools and credential files"
+    "description": "CHPC Codex sandbox: blocks transfer, privilege, destructive commands and credential files"
   },
   "workdir": {
     "access": "none"
@@ -105,6 +105,204 @@
           }
         },
         "executable": "/usr/bin/inetutils-telnet"
+      },
+      "ncat": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/ncat"
+      },
+      "rm": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/rm"
+      },
+      "rmdir": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/rmdir"
+      },
+      "unlink": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/unlink"
+      },
+      "ssh": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/ssh"
+      },
+      "ftp": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/ftp"
+      },
+      "lftp": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/lftp"
+      },
+      "socat": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/socat"
+      },
+      "sudo": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/sudo"
+      },
+      "su": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/su"
+      },
+      "doas": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/doas"
+      },
+      "shred": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/shred"
+      },
+      "truncate": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/truncate"
+      },
+      "chmod": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/chmod"
+      },
+      "chown": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/chown"
+      },
+      "chgrp": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/chgrp"
+      },
+      "setfacl": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/setfacl"
+      },
+      "crontab": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/crontab"
       }
     }
   }
