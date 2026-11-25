@@ -1,5 +1,5 @@
 #!/bin/bash
-# Codex CLI wrapper — CHPC restrictions + bwrap network-command masking.
+# Codex CLI wrapper — CHPC restrictions + bwrap command masking.
 # Also links the CHPC AGENTS.md and skills into the user's ~/.codex.
 
 # Change hard coded BWRAP path when upgrading codex version
@@ -20,6 +20,7 @@ PINS=(
   --config 'mcp_servers.chpc-docs.url="http://nimbus.chpc.utah.edu:8000/mcp"'
   --config 'mcp_servers.chpc-docs.enabled=true'
   --config 'features.code_mode.enabled=false'
+  --config 'sandbox_mode="danger-full-access"'
   --config 'tui.alternate_screen="never"'
 )
 
@@ -30,7 +31,8 @@ fi
 
 # Resolve symlinks (nc -> ncat) and dedupe; bwrap can't mount onto a symlink.
 mask=(); seen=""
-for b in curl wget rsync scp sftp nc ncat telnet rm rmdir unlink; do
+for b in curl wget rsync scp sftp nc ncat telnet rm rmdir unlink \
+  ssh ftp lftp socat sudo su doas shred truncate chmod chown chgrp setfacl crontab; do
   p=$(command -v "$b" 2>/dev/null) || continue
   r=$(readlink -f "$p") || continue
   case " $seen " in *" $r "*) continue;; esac
