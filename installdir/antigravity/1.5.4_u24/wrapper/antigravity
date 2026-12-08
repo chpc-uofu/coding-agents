@@ -1,0 +1,71 @@
+#!/bin/bash
+# Antigravity CLI wrapper (for Redtail/Ubuntu 24) using execution flags and
+# nono to prevent user issues and enforce CHPC policy. Nono is used
+# here as bwrap does not work on Redtail. Also links the CHPC AGENTS.md
+# and skills into the user's ~/.gemini.
+#
+# Antigravity's own --sandbox is not used: it blocks the network that
+# Slurm needs (squeue, sbatch, ...).
+
+# Change hard coded ROOT and NONO paths when upgrading antigravity or nono version
+ROOT=/uufs/chpc.utah.edu/sys/installdir/r8/antigravity/1.5.4_u24
+NONO=/uufs/chpc.utah.edu/sys/installdir/r8/nono/0.80.0/nono
+PROFILE=$ROOT/etc/nono.json
+
+# Stop the CLI from replacing its own binary.
+export AGY_CLI_DISABLE_AUTO_UPDATE=1
+
+# ---- CHPC instructions and skills -------------------------------------------
+LINKER=/uufs/chpc.utah.edu/sys/etc/agents/gemini_chpc_links.sh
+if [[ -r "$LINKER" ]]; then
+  source "$LINKER"
+else
+  echo "CHPC: $LINKER not found; AGENTS.md/skills not linked" >&2
+fi
+
+if [[ ! -x "$NONO" || ! -r "$PROFILE" ]]; then
+  echo "CHPC: nono or profile not found at '$NONO' / '$PROFILE'; refusing to start antigravity" >&2
+  exit 1
+fi
+
+# Stop nono from checking for updates.
+export NONO_NO_UPDATE_CHECK=1 NONO_NO_PACK_UPDATE_HINTS=1
+
+# ---- Home directory ----------------------------------------------------------
+# nono can't grant $HOME and then hide files inside it, so grant each item in
+# $HOME except these (nono state + credential files).
+PROTECT=(
+  .nono .local/state/nono
+  .ssh .gnupg .aws .azure .gcloud .config/gcloud .kube .docker .pki .keys
+  .secrets .credentials .vault-token .terraform.d .git-credentials .netrc
+  .npmrc .bunfig.toml .config/bun/bunfig.toml .config/op .op .1password
+  .password-store .local/share/keyrings .env .envrc
+  .bashrc .bash_profile .bash_login .bash_logout .profile .config/fish
+  .zshrc .zprofile .zshenv .zlogin .zlogout
+  .bash_history .zsh_history .python_history .history
+  .mozilla/firefox .config/google-chrome .config/chromium .config/BraveSoftware
+  .config/microsoft-edge .config/opera .config/vivaldi
+)
+grants=()
+grant_tree() {
+  local p rel x descend
+  for p in "$1"/* "$1"/.[!.]* "$1"/..?*; do
+    [[ -e "$p" || -L "$p" ]] || continue
+    rel=${p#"$HOME"/}; descend=0
+    for x in "${PROTECT[@]}"; do
+      [[ "$rel" == "$x" ]] && continue 2
+      [[ "$x" == "$rel"/* ]] && descend=1
+    done
+    if (( descend )); then
+      [[ -d "$p" && ! -L "$p" ]] && grant_tree "$p"
+    elif [[ -d "$p" ]]; then
+      grants+=(--allow "$p")
+    else
+      grants+=(--allow-file "$p")
+    fi
+  done
+}
+grant_tree "$HOME"
+
+exec "$NONO" run -s --profile "$PROFILE" "${grants[@]}" \
+  -- "$ROOT/bin/antigravity-real" "$@"

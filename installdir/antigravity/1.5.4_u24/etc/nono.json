@@ -1,0 +1,155 @@
+{
+  "extends": "linux-host-compat",
+  "meta": {
+    "name": "chpc-antigravity",
+    "description": "CHPC Antigravity sandbox: blocks transfer and destructive commands and credential files"
+  },
+  "workdir": {
+    "access": "none"
+  },
+  "filesystem": {
+    "allow": [
+      "/scratch",
+      "/tmp",
+      "/dev/shm",
+      "/dev/pts"
+    ],
+    "read": [
+      "/etc",
+      "/usr",
+      "/opt",
+      "/proc",
+      "/sys",
+      "/run",
+      "/uufs/chpc.utah.edu/sys"
+    ],
+    "allow_file": [
+      "/dev/ptmx"
+    ]
+  },
+  "command_policies": {
+    "commands": {
+      "curl": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/curl"
+      },
+      "wget": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/wget"
+      },
+      "rsync": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/rsync"
+      },
+      "scp": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/scp"
+      },
+      "sftp": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/sftp"
+      },
+      "nc": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/nc.openbsd"
+      },
+      "ncat": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/ncat"
+      },
+      "telnet": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/inetutils-telnet"
+      },
+      "rm": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/rm"
+      },
+      "rmdir": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/rmdir"
+      },
+      "unlink": {
+        "from": {
+          "session": {
+            "invocation_policy": {
+              "default": "deny"
+            },
+            "sandbox": {}
+          }
+        },
+        "executable": "/usr/bin/unlink"
+      }
+    }
+  }
+}
