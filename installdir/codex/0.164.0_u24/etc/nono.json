@@ -12,8 +12,7 @@
       "/scratch",
       "/tmp",
       "/dev/shm",
-      "/dev/pts",
-      "/uufs/chpc.utah.edu/sys"
+      "/dev/pts"
     ],
     "read": [
       "/etc",
@@ -21,7 +20,8 @@
       "/opt",
       "/proc",
       "/sys",
-      "/run"
+      "/run",
+      "/uufs/chpc.utah.edu/sys"
     ],
     "allow_file": [
       "/dev/ptmx"

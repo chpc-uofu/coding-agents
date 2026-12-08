@@ -75,10 +75,6 @@ grant_tree() {   # $1 = directory under $HOME
 }
 grant_tree "$HOME"
 
-# Working directory, unless it is $HOME (or above), which is covered above.
-case "$PWD/" in
-  "$HOME"/?*) grants+=(--allow "$PWD") ;;
-esac
 
 exec "$NONO" run -s --profile "$PROFILE" "${grants[@]}" \
   -- "$ROOT/bin/codex-real" "$@" "${PINS[@]}"

@@ -1,8 +1,7 @@
 #!/bin/bash
 # Codex CLI wrapper (Ubuntu 24 / redtail) — CHPC restrictions + nono sandbox.
-# bwrap does not work on Redtail due to a namespace issue, so this version uses
-# nono command policies to block transfer, privilege, and destructive commands
-# and hides credential files.
+# bwrap does not work on Redtail due to a namespace issue, so this version uses nono to (Landlock) block curl/wget/rsync/scp/etc.
+# (see command_policies in the profile) and hides credential files.
 # Also links the CHPC AGENTS.md and skills into the user's ~/.codex.
 
 # Change hard coded paths when upgrading codex or nono
@@ -73,10 +72,6 @@ grant_tree() {   # $1 = directory under $HOME
 }
 grant_tree "$HOME"
 
-# Working directory, unless it is $HOME (or above), which is covered above.
-case "$PWD/" in
-  "$HOME"/?*) grants+=(--allow "$PWD") ;;
-esac
 
 exec "$NONO" run -s --profile "$PROFILE" "${grants[@]}" \
   -- "$ROOT/bin/codex-real" "$@" "${PINS[@]}"
